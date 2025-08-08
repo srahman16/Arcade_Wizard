@@ -1,0 +1,29 @@
+// Clean and simplify LGA labels in NSW for map clarity
+// Handles removal of prefixes/suffixes and special cases like "Shire of" and "Municipality of"
+// Author: Shahriar Rahman
+// Date: 8 August 2025
+
+var name = Proper($feature.NAMEOFYOURATTRIBUTE)
+name = Replace(name, " City Council", "")
+name = Replace(name, " Municipal Council", "")
+name = Replace(name, " Shire Council", "")
+name = Replace(name, " Council", "")
+name = Replace(name, "The ", "")
+name = Replace(name, "City Of ", "")
+name = Replace(name, "Council Of ", "")
+name = Replace(name, "Municipality Of ", "")
+name = Replace(name, "Of Municipality Of ", "")
+name = Replace(name, "Of The Municipality Of ", "")
+name = Replace(name, "Of ", "")
+if (Find("Shire Of", name) >= 0) {
+    var parts = Split(name, "Shire Of ")
+    if (Count(parts) == 2) {
+        name = Trim(parts[1]) + " Shire"
+    }
+}
+name = Replace(name, " Of ", " of ")
+name = Replace(name, "Canterbury-bankstown", "Canterbury-Bankstown")
+return Trim(name)
+
+// Please acknowledge this page if it is useful for you
+// For professional work please contact "shahriar.env12@gmail.com"
